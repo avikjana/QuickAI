@@ -6,16 +6,7 @@ import axios from "axios";
 import FormData from "form-data";
 import {v2 as cloudinary} from 'cloudinary'
 import fs from 'fs'
-import pdf from "pdf-parse/lib/pdf-parse.js";
-
-
-
-
-
-
-
-
-
+import pdf from 'pdf-parse'
 
 
 const AI = new OpenAI({
@@ -147,7 +138,8 @@ res.json({success:true, content:secure_url})
 export const removeImageBackground =async (req,res)=>{
 try{
     const{userId}=req.auth();
-    const{image} =req.file;
+    const{object}= req.body;
+    const image =req.file;
     const plan=req.plan;
     
 

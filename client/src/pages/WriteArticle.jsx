@@ -4,7 +4,7 @@ import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
 import toast from 'react-hot-toast';
 
-axios.defaults.baseURL=import.meta.env.VITE_BASE_URL;
+ axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
 
 const WriteArticle = () => {
   const ArticleLength = [
@@ -81,7 +81,7 @@ const WriteArticle = () => {
         </div>
         <br />
 
-        <button diasabled={loading}
+        <button disabled={loading}
           className='w-full flex justify-center items-center gap-2 bg-gradient-to-r from-[#2268ff] to-[#ff65ea] text-white px-4 py-2 mt-6 text-sm rounded-lg cursor-pointer'
         >
           {
@@ -109,7 +109,10 @@ const WriteArticle = () => {
         </div>
         ):(
           <div className='mt-3 h-full overflow-y-scroll text-sm text-slate-600'>
-            <div> {content} </div>
+            <div className='reset-tw'>
+              <markdown> {content} </markdown>
+            </div>
+            
           </div>
         )}
       </div>

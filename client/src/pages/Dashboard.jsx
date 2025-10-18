@@ -1,15 +1,37 @@
 import React, { useEffect, useState } from 'react'
 import { dummyCreationData } from '../assets/assets'
 import { Gem, Sparkles } from 'lucide-react'
-import { Protect } from '@clerk/clerk-react'
+import { Protect, useAuth } from '@clerk/clerk-react'
 import CreationItem from '../components/CreationItem'
+import axios from 'axios'
+
+
+axios.defaults.baseURL = import.meta.env.VITE_BASE_URL
+
 
 const Dashboard = () => {
   const [creation, setCreation] = useState([])
+  const [loading,setLoading]=useState(true)
+  const {getToken} =useAuth()
 
   const getDashboard = async () => {
-    setCreation(dummyCreationData)
+    try {
+      const{data} = await axios.get('/api/user/get-dashboard', {
+        headers:{
+          Authorization:`Bearer ${await getToken()}`
+        }
+      })
+      if (data.success){
+        setCreation(data.creations)
+      }else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
+    }
+    setLoading(false)
   }
+
 
   useEffect(() => {
     getDashboard()
@@ -49,13 +71,25 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
-      <div className='space-y-3'>
+      {
+        loading ?
+        (
+          <div className='flex justify-center items-center h-3/4'c>
+          <div className='animate-spin rounded-full h-11 border-red-300border-purple-500 border-t-transparent'></div>
+          </div>
+        )
+        :
+        (<div className='space-y-3'>
         <p className='mt-6 mb-4'> Recent Creation </p>
         {
           creation.map((item) => <CreationItem key={item.id} item={item} />) 
         }
 
       </div>
+
+        )
+      }
+      
     </div>
   )
 }
